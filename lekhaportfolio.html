@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sreelekha Govardhanam — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --navy:      #080f1e;
+  --navy-mid:  #0c1628;
+  --navy-card: #101d30;
+  --gold:      #c8a45a;
+  --gold-dim:  rgba(200,164,90,.13);
+  --gold-line: rgba(200,164,90,.22);
+  --white:     #eee8da;
+  --muted:     #7d96b5;
+  --accent:    #5ba4f5;
+  --green:     #3ecf8e;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--white);font-family:'Outfit',sans-serif;font-weight:300;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--navy-mid)}::-webkit-scrollbar-thumb{background:var(--gold-line);border-radius:4px}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 6%;height:60px;background:rgba(8,15,30,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--gold-line)}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--gold);letter-spacing:.06em;text-decoration:none}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{width:22px;height:2px;background:var(--white);border-radius:2px;transition:.3s}
+
+/* HERO */
+#home{min-height:100vh;display:flex;align-items:center;padding:100px 6% 60px;position:relative;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(130px);pointer-events:none}
+.orb1{width:500px;height:500px;background:rgba(200,164,90,.07);top:-60px;right:-80px}
+.orb2{width:380px;height:380px;background:rgba(91,164,245,.04);bottom:0;left:-80px}
+.hero-inner{max-width:860px;z-index:1}
+.badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem;animation:up .6s ease both}
+.badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;padding:5px 14px;border-radius:20px;border:1px solid var(--gold-line);color:var(--gold);background:var(--gold-dim)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:pulse 2s infinite}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8vw,6rem);font-weight:700;line-height:1;letter-spacing:-.02em;animation:up .7s .1s ease both}
+.hero-name em{color:var(--gold);font-style:italic}
+.hero-role{margin-top:1.1rem;font-size:clamp(.85rem,1.8vw,1.05rem);font-weight:300;color:var(--muted);letter-spacing:.05em;animation:up .7s .2s ease both}
+.hero-actions{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:.9rem;animation:up .7s .3s ease both}
+
+/* Buttons */
+.btn-p{background:var(--gold);color:var(--navy);padding:12px 28px;border-radius:2px;border:none;cursor:pointer;font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:background .2s,transform .2s}
+.btn-p:hover{background:#e0bc78;transform:translateY(-2px)}
+.btn-s{padding:12px 28px;border-radius:2px;border:1px solid var(--gold-line);background:transparent;color:var(--white);cursor:pointer;font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:border-color .2s,color .2s,transform .2s}
+.btn-s:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+
+/* SOCIAL ICONS — bright, coloured squares */
+.hero-socials{margin-top:2.2rem;display:flex;gap:.8rem;animation:up .7s .45s ease both}
+.hero-socials a{width:46px;height:46px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.soc-li{background:#0077b5;color:#fff}
+.soc-gh{background:#f0f6fc;color:#24292e}
+.soc-em{background:#ea4335;color:#fff}
+.hero-socials a:hover{transform:translateY(-4px) scale(1.1);box-shadow:0 10px 28px rgba(0,0,0,.4)}
+
+/* SECTIONS */
+.shell{max-width:1060px;margin:0 auto;padding:100px 6%}
+.s-num{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;font-weight:500}
+.s-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.1;margin-bottom:2.8rem}
+.s-title em{color:var(--gold);font-style:italic}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold-line),transparent)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:start}
+.about-text p{color:var(--muted);line-height:1.95;font-size:.93rem;margin-bottom:1rem}
+.facts{margin-top:1.8rem;display:grid;gap:.65rem}
+.fact{display:flex;align-items:center;gap:.75rem;font-size:.87rem;color:var(--muted)}
+.fact i{color:var(--gold);width:16px;text-align:center}
+.fact a{color:var(--accent);text-decoration:none;transition:color .2s}
+.fact a:hover{color:var(--gold)}
+.stats-g{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.8rem}
+.sbox{background:var(--navy-card);border:1px solid var(--gold-line);border-radius:6px;padding:1.2rem;transition:border-color .2s}
+.sbox:hover{border-color:var(--gold)}
+.snum{font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--gold);font-weight:700;line-height:1}
+.slbl{font-size:.7rem;color:var(--muted);letter-spacing:.06em;margin-top:3px}
+.sk-lbl{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.tag{background:var(--navy-card);border:1px solid rgba(200,164,90,.14);color:var(--muted);font-size:.76rem;padding:5px 12px;border-radius:2px;transition:all .2s}
+.tag:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-1px)}
+
+/* EXPERIENCE */
+.exp-block{background:var(--navy-card);border:1px solid var(--gold-line);border-left:3px solid var(--gold);border-radius:6px;padding:2rem 2.2rem;margin-bottom:1.5rem;transition:transform .25s,border-color .2s}
+.exp-block:hover{transform:translateX(5px);border-left-color:#e0bc78}
+.exp-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.exp-title{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600}
+.exp-co{color:var(--gold);font-size:.83rem;margin-top:.2rem;font-weight:500}
+.exp-date{font-size:.7rem;color:var(--muted);background:var(--gold-dim);border:1px solid var(--gold-line);padding:3px 12px;border-radius:20px;height:fit-content}
+.exp-ul{list-style:none;margin-top:1.1rem;display:grid;gap:.45rem}
+.exp-ul li{color:var(--muted);font-size:.88rem;line-height:1.75;padding-left:1.3rem;position:relative}
+.exp-ul li::before{content:'▸';position:absolute;left:0;color:var(--gold);font-size:.62rem;top:6px}
+.aml-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem;margin-top:2rem}
+.aml-card{background:var(--navy-card);border:1px solid var(--gold-line);border-radius:6px;padding:1.3rem;transition:all .2s}
+.aml-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.aml-icon{font-size:1.4rem;margin-bottom:.7rem}
+.aml-t{font-size:.88rem;font-weight:600;margin-bottom:.4rem;line-height:1.35}
+.aml-d{color:var(--muted);font-size:.78rem;line-height:1.8}
+
+/* PROJECTS */
+.proj-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem}
+.proj-card{background:var(--navy-card);border:1px solid var(--gold-line);border-radius:8px;padding:1.8rem;transition:all .3s;position:relative;overflow:hidden}
+.proj-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.proj-card:hover{transform:translateY(-5px);border-color:rgba(200,164,90,.3);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.proj-card:hover::after{transform:scaleX(1)}
+.proj-n{font-size:.68rem;color:var(--gold);letter-spacing:.14em;margin-bottom:.65rem;font-weight:500}
+.proj-t{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;margin-bottom:.75rem;line-height:1.3}
+.proj-d{color:var(--muted);font-size:.82rem;line-height:1.85}
+.ptags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.ptag{background:var(--gold-dim);color:var(--gold);font-size:.67rem;padding:3px 9px;border-radius:20px;font-weight:500}
+
+/* EDUCATION */
+.edu-list{display:grid;gap:.9rem}
+.edu-row{background:var(--navy-card);border:1px solid var(--gold-line);border-radius:6px;padding:1.4rem 2rem;display:flex;gap:2rem;align-items:flex-start;transition:all .2s}
+.edu-row:hover{border-color:rgba(200,164,90,.35);transform:translateX(5px)}
+.edu-yr{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:.86rem;font-weight:700;min-width:88px;padding-top:2px}
+.edu-deg{font-size:.96rem;font-weight:500;margin-bottom:.25rem}
+.edu-sch{color:var(--muted);font-size:.82rem}
+.edu-sc{color:#e0bc78;font-size:.76rem;margin-top:.3rem;font-weight:500}
+
+/* CERTIFICATIONS */
+.cert-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.9rem}
+.cert-card{background:var(--navy-card);border:1px solid var(--gold-line);border-radius:6px;padding:1.2rem 1.4rem;display:flex;gap:.85rem;align-items:flex-start;transition:all .2s}
+.cert-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.cert-ic{color:var(--gold);font-size:1.1rem;margin-top:2px;flex-shrink:0}
+.cert-nm{font-size:.86rem;font-weight:500;margin-bottom:.2rem;line-height:1.4}
+.cert-by{color:var(--muted);font-size:.73rem}
+
+/* RESUME SECTION */
+.resume-box{background:linear-gradient(135deg,var(--navy-card) 0%,rgba(200,164,90,.06) 100%);border:1px solid var(--gold-line);border-radius:10px;padding:3.5rem;text-align:center}
+.resume-box h3{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;margin-bottom:.8rem}
+.resume-box p{color:var(--muted);font-size:.9rem;margin-bottom:2rem;line-height:1.8}
+.btn-dl{display:inline-flex;align-items:center;gap:.75rem;background:var(--gold);color:var(--navy);padding:15px 38px;border-radius:4px;font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;transition:background .2s,transform .2s,box-shadow .2s;box-shadow:0 4px 22px rgba(200,164,90,.28)}
+.btn-dl:hover{background:#e0bc78;transform:translateY(-3px);box-shadow:0 10px 36px rgba(200,164,90,.38)}
+.btn-dl i{font-size:1.1rem}
+
+/* CONTACT */
+.c-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1.1rem;margin-top:2rem}
+.c-card{background:var(--navy-card);border:1px solid var(--gold-line);border-radius:8px;padding:1.5rem 2rem;min-width:190px;text-align:center;transition:all .25s}
+.c-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.c-card i{font-size:1.3rem;color:var(--gold);display:block;margin-bottom:.6rem}
+.c-lbl{font-size:.66rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.35rem}
+.c-card a{color:var(--white);text-decoration:none;font-size:.82rem;transition:color .2s}
+.c-card a:hover{color:var(--gold)}
+
+/* FOOTER */
+footer{text-align:center;padding:2.5rem 6%;border-top:1px solid var(--gold-line);color:var(--muted);font-size:.78rem}
+footer span{color:var(--gold)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* MOBILE */
+@media(max-width:768px){
+  .nav-links{display:none;position:fixed;top:60px;left:0;right:0;background:var(--navy-mid);flex-direction:column;gap:0;padding:1rem 0;border-bottom:1px solid var(--gold-line);z-index:199}
+  .nav-links.open{display:flex}
+  .nav-links a{display:block;padding:.75rem 6%}
+  .hamburger{display:flex}
+  .about-grid{grid-template-columns:1fr;gap:2.5rem}
+  .edu-row{flex-direction:column;gap:.5rem}
+  .resume-box{padding:2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#home">S · G</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="hero-inner">
+    <div class="badges">
+      <span class="badge"><span class="dot"></span>Open to Opportunities</span>
+      <span class="badge">Open to HR Roles</span>
+      <span class="badge">Open to BA / DA Roles</span>
+    </div>
+    <h1 class="hero-name">Govardhanam<br><em>Sree Lekha</em></h1>
+    <p class="hero-role">Business Analyst &nbsp;·&nbsp; Data Analyst &nbsp;·&nbsp; AML / Fraud Operations &nbsp;·&nbsp; MBA Candidate (HR &amp; BA)</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-p">View Projects</a>
+      <a href="#resume" class="btn-s">Download Resume</a>
+      <a href="#contact" class="btn-s">Get In Touch</a>
+    </div>
+    <div class="hero-socials">
+      <a class="soc-li" href="https://www.linkedin.com/in/sreelekha-govardhanam/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a class="soc-gh" href="https://github.com/Sreelekha29" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+      <a class="soc-em" href="/cdn-cgi/l/email-protection#e68189908794828e8788878b959483838a838d8e87a6818b878f8ac885898b" title="Gmail"><i class="fab fa-google"></i></a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<div id="about"><div class="shell reveal">
+  <div class="s-num">01 · About</div>
+  <h2 class="s-title">A professional who <em>delivers</em></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>MBA candidate (2025–2027) specialising in <strong>Human Resources &amp; Business Analytics</strong>, with 1+ year of experience as an AML / Fraud Analyst at Google Operations Centre (via Wipro Technologies), Hyderabad.</p>
+      <p>My background bridges end-to-end transaction monitoring, KYC / EDD, and regulatory compliance with hands-on data skills in Python, Power BI, and machine learning — giving me a unique lens to drive both risk intelligence and people analytics.</p>
+      <p>Seeking entry-level roles in <strong>Business Analytics, Data Analysis, or HR Analytics</strong> where I can turn data into decisions and process into performance.</p>
+      <div class="facts">
+        <div class="fact"><i class="fas fa-map-marker-alt"></i> Hyderabad, India</div>
+        <div class="fact"><i class="fas fa-phone"></i> +91 93903 62893</div>
+        <div class="fact"><i class="fas fa-envelope"></i><a href="/cdn-cgi/l/email-protection#a1c6ced7c0d3c5c9c0cfc0ccd2d3c4c4cdc4cac9c0e1c6ccc0c8cd8fc2cecc"><span class="__cf_email__" data-cfemail="cfa8a0b9aebdaba7aea1aea2bcbdaaaaa3aaa4a7ae8fa8a2aea6a3e1aca0a2">[email&#160;protected]</span></a></div>
+        <div class="fact"><i class="fab fa-linkedin"></i><a href="https://www.linkedin.com/in/sreelekha-govardhanam/" target="_blank">linkedin.com/in/sreelekha-govardhanam</a></div>
+        <div class="fact"><i class="fab fa-github"></i><a href="https://github.com/Sreelekha29" target="_blank">github.com/Sreelekha29</a></div>
+      </div>
+    </div>
+    <div>
+      <div class="stats-g">
+        <div class="sbox"><div class="snum">1+</div><div class="slbl">Year Experience</div></div>
+        <div class="sbox"><div class="snum">5</div><div class="slbl">ML Projects</div></div>
+        <div class="sbox"><div class="snum">91%</div><div class="slbl">Best Model Accuracy</div></div>
+        <div class="sbox"><div class="snum">5</div><div class="slbl">Certifications</div></div>
+      </div>
+      <div class="sk-lbl">Core Skills</div>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">Power BI</span><span class="tag">Advanced Excel</span>
+        <span class="tag">EDA &amp; Visualization</span><span class="tag">Machine Learning</span><span class="tag">Scikit-learn</span>
+        <span class="tag">Pandas · NumPy</span><span class="tag">SQL (Basic)</span><span class="tag">AML / KYC</span>
+        <span class="tag">Transaction Monitoring</span><span class="tag">HR Analytics</span><span class="tag">Data Storytelling</span>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<div id="experience"><div class="shell reveal">
+  <div class="s-num">02 · Work History</div>
+  <h2 class="s-title">Where I've <em>worked</em></h2>
+  <div class="exp-block">
+    <div class="exp-head">
+      <div>
+        <div class="exp-title">Associate – AML / Fraud Analyst</div>
+        <div class="exp-co">Google Operations Centre, Hyderabad &nbsp;·&nbsp; Vendor: Wipro Technologies Ltd.</div>
+      </div>
+      <div class="exp-date">June 2024 – July 2025</div>
+    </div>
+    <ul class="exp-ul">
+      <li>Conducted end-to-end transaction monitoring and AML investigations on high-risk customer accounts.</li>
+      <li>Performed Enhanced Due Diligence (EDD) and KYC reviews; recommended account restrictions, transaction holds, and escalations based on risk findings.</li>
+      <li>Investigated transactions for fraud and money laundering indicators in line with regulatory requirements.</li>
+      <li>Executed second-level quality reviews and mentored new analysts on AML controls and standards.</li>
+      <li>Ensured full compliance with AML policies, internal controls, and applicable financial regulations.</li>
+      <li>Prepared Suspicious Activity Reports (SARs) in line with FinCEN reporting obligations.</li>
+    </ul>
+  </div>
+  <div class="sk-lbl" style="margin:2rem 0 .8rem">AML Domain Knowledge</div>
+  <div class="aml-g">
+    <div class="aml-card"><div class="aml-icon">🔍</div><div class="aml-t">KYC / Customer Due Diligence</div><div class="aml-d">Verifying customer identities and assessing financial risk profiles.</div></div>
+    <div class="aml-card"><div class="aml-icon">📊</div><div class="aml-t">Transaction Monitoring</div><div class="aml-d">Detecting suspicious or unusual financial activities through systematic review.</div></div>
+    <div class="aml-card"><div class="aml-icon">🚨</div><div class="aml-t">Suspicious Activity Reports</div><div class="aml-d">Filing SARs with FinCEN and relevant authorities to flag illicit activity.</div></div>
+    <div class="aml-card"><div class="aml-icon">🛡️</div><div class="aml-t">Compliance Programs</div><div class="aml-d">Implementing AML policies and training to maintain regulatory adherence.</div></div>
+  </div>
+</div></div>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<div id="projects"><div class="shell reveal">
+  <div class="s-num">03 · Portfolio</div>
+  <h2 class="s-title">What I've <em>built</em></h2>
+  <div class="proj-g">
+    <div class="proj-card">
+      <div class="proj-n">01 · EDA</div>
+      <div class="proj-t">Exploratory Data Analysis on Easy Diner Website</div>
+      <div class="proj-d">Predicted top-rated restaurants via web scraping (Beautiful Soup, Requests) and in-depth EDA with Matplotlib &amp; Seaborn.</div>
+      <div class="ptags"><span class="ptag">Python</span><span class="ptag">BeautifulSoup</span><span class="ptag">Matplotlib</span><span class="ptag">Seaborn</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-n">02 · Machine Learning</div>
+      <div class="proj-t">Placement Status Prediction – Mixed Naive Bayes</div>
+      <div class="proj-d">ML model to predict student placement outcomes, achieving <strong style="color:#e0bc78">91% accuracy</strong> using Mixed Naive Bayes.</div>
+      <div class="ptags"><span class="ptag">Naive Bayes</span><span class="ptag">Scikit-learn</span><span class="ptag">Pandas</span><span class="ptag">91% Acc.</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-n">03 · Regression · Apr–Jun 2023</div>
+      <div class="proj-t">House Price Prediction – Random Forest</div>
+      <div class="proj-d">Random Forest regression model predicting median house values with <strong style="color:#e0bc78">84% accuracy</strong> in Google Colab.</div>
+      <div class="ptags"><span class="ptag">Random Forest</span><span class="ptag">Regression</span><span class="ptag">Pandas</span><span class="ptag">84% Acc.</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-n">04 · Deep Learning · Jan–Feb 2023</div>
+      <div class="proj-t">Sentiment Analysis – GRU Deep Neural Networks</div>
+      <div class="proj-d">Trained on 1.6M tweets using GRU networks for sentiment classification — <strong style="color:#e0bc78">91% accuracy</strong>.</div>
+      <div class="ptags"><span class="ptag">GRU</span><span class="ptag">NLP</span><span class="ptag">Deep Learning</span><span class="ptag">91% Acc.</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-n">05 · Medical ML</div>
+      <div class="proj-t">Brain Tumor Prediction – Gaussian Naive Bayes</div>
+      <div class="proj-d">Gaussian Naive Bayes model classifying brain tumours from medical data with high precision in Python.</div>
+      <div class="ptags"><span class="ptag">Naive Bayes</span><span class="ptag">Medical AI</span><span class="ptag">Scikit-learn</span></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<div id="education"><div class="shell reveal">
+  <div class="s-num">04 · Academic Background</div>
+  <h2 class="s-title">Where I've <em>studied</em></h2>
+  <div class="edu-list">
+    <div class="edu-row"><div class="edu-yr">2025–2027</div><div><div class="edu-deg">MBA – Business Administration (Pursuing)</div><div class="edu-sch">Aurora's PG College, Hyderabad</div><div class="edu-sc">Specialisations: HR &amp; Business Analytics</div></div></div>
+    <div class="edu-row"><div class="edu-yr">2019–2023</div><div><div class="edu-deg">B.Tech – Computer Science &amp; Engineering</div><div class="edu-sch">DRK College of Engineering &amp; Technology</div><div class="edu-sc">CGPA: 6.89</div></div></div>
+    <div class="edu-row"><div class="edu-yr">2017–2019</div><div><div class="edu-deg">Intermediate (MPC)</div><div class="edu-sch">Sri Chaitanya Junior Kalasala, Hyderabad</div><div class="edu-sc">Score: 890 / 1000</div></div></div>
+    <div class="edu-row"><div class="edu-yr">2017</div><div><div class="edu-deg">SSC (10th Grade)</div><div class="edu-sch">Rainbow Public School, Hyderabad</div><div class="edu-sc">CGPA: 8.7</div></div></div>
+  </div>
+</div></div>
+
+<div class="divider"></div>
+
+<!-- CERTIFICATIONS -->
+<div id="certifications"><div class="shell reveal">
+  <div class="s-num">05 · Credentials</div>
+  <h2 class="s-title">Certifications &amp; <em>Languages</em></h2>
+  <div class="cert-g">
+    <div class="cert-card"><i class="fas fa-certificate cert-ic"></i><div><div class="cert-nm">Exploratory Data Analysis Using Python Libraries</div><div class="cert-by">Innomatics Research and Labs</div></div></div>
+    <div class="cert-card"><i class="fas fa-certificate cert-ic"></i><div><div class="cert-nm">Data Analysis with Python</div><div class="cert-by">Great Learning</div></div></div>
+    <div class="cert-card"><i class="fas fa-certificate cert-ic"></i><div><div class="cert-nm">Python Programming</div><div class="cert-by">Great Learning</div></div></div>
+    <div class="cert-card"><i class="fas fa-certificate cert-ic"></i><div><div class="cert-nm">Python with Machine Learning</div><div class="cert-by">Silicon Valley 4U</div></div></div>
+    <div class="cert-card"><i class="fas fa-certificate cert-ic"></i><div><div class="cert-nm">Microsoft Excel</div><div class="cert-by">Great Learning</div></div></div>
+  </div>
+  <div style="margin-top:1.8rem"><div class="sk-lbl">Languages</div><div class="tags"><span class="tag">English</span><span class="tag">Telugu</span><span class="tag">Hindi</span></div></div>
+</div></div>
+
+<div class="divider"></div>
+
+<!-- RESUME -->
+<div id="resume"><div class="shell reveal">
+  <div class="s-num">06 · Resume</div>
+  <h2 class="s-title">My <em>Resume</em></h2>
+  <div class="resume-box">
+    <h3>Here is my resume — Tap to Download</h3>
+    <p>Download my latest CV covering AML experience, MBA education,<br>data analytics skills, and machine learning projects.</p>
+    <a class="btn-dl" id="resumeBtn" href="#" download="Sreelekha_Govardhanam_Resume.pdf">
+      <i class="fas fa-file-arrow-down"></i> Here is my resume — Tap to Download
+    </a>
+  </div>
+</div></div>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<div id="contact"><div class="shell reveal" style="text-align:center">
+  <div class="s-num" style="text-align:center">07 · Contact</div>
+  <h2 class="s-title">Let's <em>connect</em></h2>
+  <p style="color:var(--muted);max-width:460px;margin:0 auto;font-size:.9rem;line-height:1.9">Open to Business Analytics, Data Analyst, and HR roles. Reach out — let's talk!</p>
+  <div class="c-grid">
+    <div class="c-card"><i class="fas fa-phone"></i><div class="c-lbl">Phone</div><a href="tel:+919390362893">+91 93903 62893</a></div>
+    <div class="c-card"><i class="fas fa-envelope"></i><div class="c-lbl">Email</div><a href="/cdn-cgi/l/email-protection#1c7b736a7d6e78747d727d716f6e7979707977747d5c7b717d7570327f7371"><span class="__cf_email__" data-cfemail="7a1d150c1b081e121b141b1709081f1f161f11121b3a1d171b131654191517">[email&#160;protected]</span></a></div>
+    <div class="c-card"><i class="fab fa-linkedin-in"></i><div class="c-lbl">LinkedIn</div><a href="https://www.linkedin.com/in/sreelekha-govardhanam/" target="_blank">sreelekha-govardhanam</a></div>
+    <div class="c-card"><i class="fab fa-github"></i><div class="c-lbl">GitHub</div><a href="https://github.com/Sreelekha29" target="_blank">Sreelekha29</a></div>
+  </div>
+</div></div>
+
+<footer>
+  Designed &amp; built by <span>Govardhanam Sree Lekha</span> &nbsp;·&nbsp; Hyderabad, India &nbsp;·&nbsp; 2026
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// Inject base64 resume into download link
+const RESUME_B64 = 'JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMiAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtT2JsaXF1ZSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjMgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9Db250ZW50cyA5IDAgUiAvTWVkaWFCb3ggWyAwIDAgNjEyIDc5MiBdIC9QYXJlbnQgOCAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKNiAwIG9iago8PAovUGFnZU1vZGUgL1VzZU5vbmUgL1BhZ2VzIDggMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9BdXRob3IgKFwoYW5vbnltb3VzXCkpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjA0MDYxNTUzNDArMDAnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjA0MDYxNTUzNDArMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKFwoYW5vbnltb3VzXCkpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKOCAwIG9iago8PAovQ291bnQgMSAvS2lkcyBbIDUgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDI4NDQKPj4Kc3RyZWFtCkdhdWBVPj5zOUkoNFBGSlM+VExHIiUnLSVvIUhDYk4iWjtSQU1RPkldSk5NcnBFSFlwL2VEc19hNyFgTS8vYDhiOC1MQTtUTSVyNmh0YlIyNzZubiM7WjJYbCEyaWFUR3Umci0wWUlRdEJiakI0JjUzVksqMEMiZ2UoNVJZPlhTKidIaWpVMWlgUlY1NVZxbjtcdEdKQSVxTiMhJ104RCZZWUBMVmkjJ2NxIydbZyhrZ2BXbF4wNDc3PFxsWWJfSFhJUDxbJSU+SVlUYlEmYCpTZTBTIkNnJERYJkE9SiJbLi9lMVpla18wbWEkK2xnLjMjQFc0TXJ1cG5NYU5tMihUK3Niblp1a0ptOCpOU0NqZCFjOGEwRTNcLjMwbllvUVVdPnEsSU8sJUg+KiFbSyhVSjosVHFTSm9qaFJJY1spM1Y2Nz0vRnJxV18mNGlnZzFCbG8wSi1DaW4vNGtEW0tfIm9bVl8sXigjaUNNVCZvNi5VWlVtVlZkI1hIMi00MzVpK2NrXmc8aGR1N3FsYmtqN3RlM19eRkIzXjI+dWRrRjc5TGVsJXM/R2xJR1I2JF0xbkBZIyU4NE0+QV46Wl5bRTpKW0ZXTm43VVZrUGVgKy8+S1syNSFrclE6KWRvPlVNLlVFb0ttQjtlMTp0SWEwIVUsZ1IsWyRiVTBHUClubyk6NjhNb2ZFWD9FZl1cSElDNidHV1M9dTBAOUhLMyx0cV1IPCY9LXJqdEtcJSJWclEzcUlFQWw9Uz4kb20/ZWJVbVxpVURVKWJxV0pIN0tAKz5MMi1scFRXXTpnM05xNDFMQlo9YlhlRUlPODBIXE8wMSJeTm8wMWNPVi9qZyhcZmprQUouVHRra2Bsbjg7QjFaRUhZSlA0RFlhUE0hUE9FPzUiJCkiKCI3Y05EZkReTj1ZdG8naEIzNUUlVWtbTlw8SjQ2XVUvZnMiLiJtWCtSWGMuSToqcVpqcFhBK3JsKypeSTdEQnMiUSQhWihNUz0kKzkqQkk+Vl8rXEQ+P1xQLm1fMkhxcjpuTFpQWzA5MCFvWDhTY15Sa1pjK0owNEBHTTsrYVxtOFFmKVRIV2dPazMvMWlPXWg9TWFLS3RtQ00tPmo7TihoX2lnN3U0NC1ZZj1qcTAlKHNdTV5PaCxrdG5LKFNGbmBGKTgjKHIkdV5aZEJSLSxQOCFeckY5OGkvSTpNMWtbOl5Ea1tfQjNicSlHKXBccCcnWSQ6TkpeaChPPER0U0RnZSsyKUc+V1ZkTXRlWGltR1xZTGBYNlItZSs7PFA1SEEjUUdZSFBAOERqI1dnbnNeOF5ARDBSMkBGZ05lIytWJi9aPzZTcVx0ZiRBQ0xFRzxFTyMncVkjLyJELXFmLz9aWi1yVT4pREhRMXQlcVcmMlFaYS9HYzVLTGUuRyRgRF42MDtPMmJcUTs6MFpbNjx1dFBHNVpwPGY9U1lmNTxSS19oWlNXSE40KFwlLGgpLHEoUXVTRzBXLy5qTl9fL205ZGlfdTdLYyFKZTlYNDw2IS0xRzNbcCQhQDBHJXInN0traDI2OUhtPTBjbSIvQlVVRzFKVj9YPytZci8oRU1XcjQ1LWhpWjFGNyIsMnFXQVpwT1toO1o5KzEjJjo5TEovclQ1WyR0SW9CLlghISpfOl1dXDZqWypmW1ohQGlwNjVaOjIrTF80UT0xNj81cFhVW2thJyszSGRdYGBAPWhmLm5MLVleIywxMEpgaFBSR1k6Ri05T3VRTk9PbFswTEM5cGpkKTk0OCRtUHM/YUZPaSNYbmIwLFUqNXQ7IjtVS2ZlIVhUcjs3YSZYcjtZRihmJ1RCYUNXRUdbVlFtZlw1MXVaQ2RuY0dIJ0hET2dhSToka0lDZVVFYEYscTs7OEBZX1s7Qy5Kc2ZiK3AkVSwiNmtPYTtnM01WLzxtbyhWNW5YY0grJl5fRmxZLFVSNSE8Tjk5THBYNFlmMSwkUUkxWmE2X2JtRV1qbWQ4MVRLJCJeODVSMlIqXEZhY0BmI1RPdTxgTk9GPTE0P3U9ZF9nUFFbJkEnajtGMDRlVyZALENYVFxPZnQ1OUVaOyJJclkjYTRhL1puRWNwIT1YXzlgYy86PyZYQ2JWWElxKUBTbXFqKjAqS3MoT0ZpZl1YUTJJIyRAMj05YCsqdTswSD0oUTI4YSo4aTwnJVdgJmsjbl0oMEU0IjI7PltAOElkPWpyQldhYnFIdFk3SEsyUGtkRkdeLktSSVMmNklucV9RUTA5X3IsWDRAXXF1R18wPylVTiNoRSZQUCFLNlJWNGRBLUlePCUwPG9FOldVKipyO2MkOFVnM19jZEpEV05gRiolODclOVlRb1ZTNkpwXVpeNk9jLWhcWGpIT1dPIix0az9SKmMvMm5ecXEnRXEwQVYyaHAzKmFOJyJdSDBeTz5fTVU1YVB1S1xIQElKaj4uZyMzQGY4cFpgYmwjI1spRShVajYmK3UpQ2lrKzlWVFZnQVtyWDJPWkhbPWJuZ10kNzY/UCk0WUpLVmRrJGReTDdeczFfQzxgVFsmI1Y4OjkxUHQ5KUcxI1U/PUpaRks3N2dGMydWXEJYaEBYPHVwbz48aDF1U1pvLVQsO2FfX1g6IT1KKj1KWGZAWyZMK0ZzI1NfKmNoV2pHKihnR0dtczRLMV9GPjhOPFA0bUpIJFdnME1Dc1NwQFc8QkZqS1o5bkwkREpJPjQoN2k+OFhALlJCMm81ZWZgKG0xOUUoImZDNGBlZig8IT9BJzo3b1JmM2ksb19oKVUvQFpOLCEuNFNSXy1rdHMhZ3FXYFAhKFluVkpTOWBeMjZJOVZeUVZAOSZsJzNjWFBHY0pEQSwzXyQjQ1Q9TVQ4LHFdQ2JvJlNkYE04LVlyLldVcEArWEJWMlhGX0oncjNCalFrWDpQYjQwISExKDhsNEhsLWVJUzZsaUFfQVJBI0lEWkpuR2RwTltRaztyODg9Vl0iU0Y5Wm1WNS11MmRoLyR1XC1GLFZ0cThgYSIpLjonNixLNXAqJjFRNVBXSSpqNm5pUkhZJCknYzdpSWI2cjxaZzBvLDNrVyZqIV51Wyg+UFtaJEBmbGdhczg8T3JJITxYaGc1dFgmKEpebFZbRnMpSkhjQi9dP2tvXjhUNEZaTFpiL11eclBQZDlSZlpYVUJbZ0sxXjohKEdiKVlwKV1tY0FYaVZdbCFgb2UxQFBEJTJQRDEtaTVwPltFKzRNIVdFKHRjbkhEYiY1ajdwUFVBI1FtSUwzJDduUCFAQ0lTIjJoUiFVX1xGMGRrcWorLTRjVDVhaT4sPEVwbC5eQjtkRGktMUctTiFQIzM6LCg8N0pxNzxZRzM5NkZbVF9wUGxHQlZMMEQhdGdxXDJjckM0Qzo7clx1dSY5V3NeXW5LL3IjczlwXGdzIio5RT8rKSsmX3IpOSxzTUdxcyJuMkZpJyRqVmNjSCE2UTpeRC5DcU46PT05JC0pKERfQlovQ2tMZF9kb0tdXj1BcF1walowaEJfQjM5PWVGWypWJSZQVCg+cEhvXDtqYVA3S0lzSE0hNTdiP2oqUSwyVm8hUWFjSVFSIUtiPmRnUnMxLkF0Q1xDXl0zbVNXcGc+cis0cm5PQERbJzVtcSpYWG9CJm9XNXIoZD02bj8vcCJZa2dqJjBwMWBlPV0lVy1bMl9fSTZjS2NsLDBJYFlgVFh0XSdSVERBQVFwV3BMNThfPkBnIkEtWDQ1XDw8YzJySmBkb2Y3VC86VCQ3QiM9LiI4aUw8UTNAajNIQzpUaTEhXCwyZis4dU5mMiN+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDEwCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTEyIDAwMDAwIG4gCjAwMDAwMDAyMTkgMDAwMDAgbiAKMDAwMDAwMDMzMSAwMDAwMCBuIAowMDAwMDAwNDQ2IDAwMDAwIG4gCjAwMDAwMDA2MzkgMDAwMDAgbiAKMDAwMDAwMDcwNyAwMDAwMCBuIAowMDAwMDAwOTg3IDAwMDAwIG4gCjAwMDAwMDEwNDYgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8ZjU1Mjk5Y2U0N2FlNjM5OWVlMGQyZGZlNDE2ZGM2Yjk+PGY1NTI5OWNlNDdhZTYzOTllZTBkMmRmZTQxNmRjNmI5Pl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA3IDAgUgovUm9vdCA2IDAgUgovU2l6ZSAxMAo+PgpzdGFydHhyZWYKMzk4MQolJUVPRgo=';
+document.getElementById('resumeBtn').href = 'data:application/pdf;base64,' + RESUME_B64;
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries =>
+  entries.forEach(e => { if(e.isIntersecting) e.target.cl
